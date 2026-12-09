@@ -1,0 +1,17 @@
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.source-content .katex-display,
+.record-content .katex-display {
+  margin: 0.4em 0;
+}
+
+.math-readable-fallback {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.95em;
+  white-space: pre-wrap;
+}
