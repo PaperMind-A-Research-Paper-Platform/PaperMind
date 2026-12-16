@@ -117,6 +117,16 @@ class VectorIndex:
             k=max(len(chunks), 1),
         )
 
+    def close(self):
+        """Release the persistent Chroma client and its open database files."""
+        self.vector_store._client.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
+
     @staticmethod
     def _open_vector_store(directory, embedder, create=False):
         from langchain_chroma import Chroma
@@ -129,10 +139,14 @@ class VectorIndex:
             persist_directory=str(chroma_path),
             collection_metadata={"hnsw:space": "cosine"},
         )
-        if create:
-            existing_ids = store.get().get("ids", [])
-            if existing_ids:
-                store.delete(ids=existing_ids)
+        try:
+            if create:
+                existing_ids = store.get().get("ids", [])
+                if existing_ids:
+                    store.delete(ids=existing_ids)
+        except Exception:
+            store._client.close()
+            raise
         return store
 
     @classmethod
@@ -152,12 +166,16 @@ class VectorIndex:
         vector_store = cls._open_vector_store(
             directory, embedder, create=True
         )
-        if chunks:
-            vector_store.add_documents(
-                documents=[_chunk_document(chunk) for chunk in chunks],
-                ids=chunk_ids,
-            )
-        return cls(chunks, vector_store)
+        try:
+            if chunks:
+                vector_store.add_documents(
+                    documents=[_chunk_document(chunk) for chunk in chunks],
+                    ids=chunk_ids,
+                )
+            return cls(chunks, vector_store)
+        except Exception:
+            vector_store._client.close()
+            raise
 
     @classmethod
     def load(cls, directory, embedder):
@@ -166,7 +184,11 @@ class VectorIndex:
             (directory / "chunks.json").read_text(encoding="utf-8")
         )
         vector_store = cls._open_vector_store(directory, embedder)
-        return cls(chunks, vector_store)
+        try:
+            return cls(chunks, vector_store)
+        except Exception:
+            vector_store._client.close()
+            raise
 
     def search(self, query, k=5, mode="hybrid", exclude_types=("reference",),
                rrf_k=60):

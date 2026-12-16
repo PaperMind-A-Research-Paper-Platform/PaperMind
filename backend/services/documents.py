@@ -218,7 +218,8 @@ def process_document(document_id: str, document_dir: Path) -> None:
         save_chunks_markdown(document_dir / "chunks.md", chunks)
 
         embedder = _get_embedder()
-        VectorIndex.create(chunks, embedder, document_dir / "index")
+        index = VectorIndex.create(chunks, embedder, document_dir / "index")
+        index.close()
 
         status.update(
             status="ready",
@@ -249,12 +250,15 @@ def answer_question(
 ) -> dict:
     embedder = _get_embedder()
     index = VectorIndex.load(document_dir / "index", embedder)
-    hits = index.search(
-        question,
-        k=k,
-        mode=mode,
-        exclude_types=() if include_references else ("reference",),
-    )
+    try:
+        hits = index.search(
+            question,
+            k=k,
+            mode=mode,
+            exclude_types=() if include_references else ("reference",),
+        )
+    finally:
+        index.close()
     if not hits:
         raise ValueError("No relevant chunks were found for this question.")
 

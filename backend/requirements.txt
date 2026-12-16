@@ -1,5 +1,5 @@
-chromadb>=1.0,<2.0
-fastapi>=0.110
+chromadb>=1.5.2,<2.0
+fastapi>=0.163.2
 langchain-core>=0.3
 langchain-chroma>=1.2,<2.0
 langchain-groq>=0.3
@@ -11,5 +11,6 @@ pwdlib[argon2]>=0.2.1
 PyJWT>=2.10.1
 python-multipart>=0.0.9
 redis>=5.0,<7.0
-sentence-transformers>=2.2
+sentence-transformers>=5.6.0,<7.0
 uvicorn[standard]>=0.27
+email-validator>=2.0

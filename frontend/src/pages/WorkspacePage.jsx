@@ -12,7 +12,7 @@ import {
 } from '../components/index.js';
 import AppHeader from '../components/AppHeader.jsx';
 
-export default function WorkspacePage({ token, email, api, onLogout, showToast }) {
+export default function WorkspacePage({ token, email, fullName, api, onLogout, showToast }) {
   const [documentId, setDocumentId] = useState(() => localStorage.getItem('papermind.documentId') || '');
   const [document, setDocument] = useState(null);
   const [conversations, setConversations] = useState([]);
@@ -208,7 +208,7 @@ export default function WorkspacePage({ token, email, api, onLogout, showToast }
   ], [document]);
 
   return <>
-    <AppHeader token={token} email={email} onLogout={onLogout} />
+    <AppHeader token={token} email={email} fullName={fullName} conversations={conversations} onLogout={onLogout} />
     <main className="shell">
 <section id="workspace-view" className="workspace">
         <div className="workspace-main">

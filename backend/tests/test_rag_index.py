@@ -38,11 +38,10 @@ class VectorIndexTests(unittest.TestCase):
             make_chunk("chunk-b", "recurrent network"),
         ]
         with tempfile.TemporaryDirectory() as directory:
-            VectorIndex.create(chunks, TestEmbeddings(), directory)
-            index = VectorIndex.load(directory, TestEmbeddings())
-
-            hits = index.search(
-                "attention", k=1, mode="dense")
+            with VectorIndex.create(chunks, TestEmbeddings(), directory):
+                pass
+            with VectorIndex.load(directory, TestEmbeddings()) as index:
+                hits = index.search("attention", k=1, mode="dense")
 
         self.assertEqual(hits[0]["chunk"]["chunk_id"], "chunk-a")
         self.assertAlmostEqual(hits[0]["dense"], 1.0, places=5)
@@ -53,28 +52,26 @@ class VectorIndexTests(unittest.TestCase):
             make_chunk("chunk-reference", "attention mechanism", "reference"),
         ]
         with tempfile.TemporaryDirectory() as directory:
-            index = VectorIndex.create(chunks, TestEmbeddings(), directory)
-            hits = index.search(
-                "attention", k=2, mode="hybrid")
+            with VectorIndex.create(chunks, TestEmbeddings(), directory) as index:
+                hits = index.search("attention", k=2, mode="hybrid")
 
         self.assertEqual(
             [hit["chunk"]["chunk_id"] for hit in hits], ["chunk-text"])
 
     def test_rebuilding_replaces_old_collection_records(self):
         with tempfile.TemporaryDirectory() as directory:
-            VectorIndex.create(
+            with VectorIndex.create(
                 [make_chunk("old", "old content")],
                 TestEmbeddings(),
                 directory,
-            )
-            index = VectorIndex.create(
+            ):
+                pass
+            with VectorIndex.create(
                 [make_chunk("new", "new content")],
                 TestEmbeddings(),
                 directory,
-            )
-
-            hits = index.search(
-                "new", k=5, mode="dense")
+            ) as index:
+                hits = index.search("new", k=5, mode="dense")
 
         self.assertEqual(
             [hit["chunk"]["chunk_id"] for hit in hits], ["new"])

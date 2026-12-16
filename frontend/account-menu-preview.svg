@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#273629" flood-opacity=".10"/></filter>
+    <filter id="menuShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#273629" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="1440" height="960" fill="#f7f7f4"/>
+  <rect width="1440" height="72" fill="#fbfbf9"/><path d="M0 71.5H1440" stroke="#e5e8e2"/>
+  <rect x="72" y="21" width="30" height="30" rx="9" fill="#426b50"/><text x="87" y="44" text-anchor="middle" fill="white" font-family="Georgia" font-size="21">P</text>
+  <text x="112" y="43" fill="#1f2521" font-family="Arial,sans-serif" font-size="18" font-weight="700">PaperMind<tspan fill="#d77a4f">.</tspan></text>
+  <circle cx="1084" cy="36" r="4" fill="#78a878"/><circle cx="1084" cy="36" r="7" fill="none" stroke="#78a878" stroke-opacity=".18" stroke-width="3"/>
+  <text x="1097" y="40" fill="#717a73" font-family="Arial,sans-serif" font-size="12">Private workspace</text>
+  <rect x="1243" y="16" width="196" height="42" rx="9" fill="#f2f5f0" stroke="#e7ebe5"/>
+  <circle cx="1267" cy="37" r="16" fill="#e7efe4"/><text x="1267" y="41" text-anchor="middle" fill="#426b50" font-family="Arial,sans-serif" font-size="11" font-weight="700">PS</text>
+  <text x="1292" y="34" fill="#344137" font-family="Arial,sans-serif" font-size="11" font-weight="700">Priya Sharma</text><text x="1292" y="47" fill="#879087" font-family="Arial,sans-serif" font-size="9">priya@example.com</text><text x="1423" y="41" fill="#879087" font-family="Arial,sans-serif" font-size="17">⌄</text>
+  <rect x="64" y="126" width="1312" height="760" rx="14" fill="#fff" stroke="#e2e7df" filter="url(#shadow)"/>
+  <text x="104" y="171" fill="#426b50" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">—  RESEARCH WORKSPACE</text>
+  <text x="104" y="223" fill="#1f2521" font-family="Georgia,serif" font-size="39">Paper library</text>
+  <text x="104" y="251" fill="#717a73" font-family="Arial,sans-serif" font-size="13">Bring a paper in. PaperMind will map its contents and make it searchable.</text>
+  <rect x="1194" y="188" width="142" height="42" rx="7" fill="#426b50"/><text x="1265" y="214" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">＋  Upload paper</text>
+  <rect x="104" y="286" width="1232" height="151" rx="12" fill="#fff" stroke="#e2e7df"/>
+  <circle cx="131" cy="317" r="18" fill="#edf4ed"/><text x="131" y="324" text-anchor="middle" fill="#426b50" font-family="Arial,sans-serif" font-size="21">↑</text>
+  <text x="161" y="315" fill="#1f2521" font-family="Arial,sans-serif" font-size="15" font-weight="700">Add a research paper</text><text x="161" y="333" fill="#717a73" font-family="Arial,sans-serif" font-size="11">Upload a PDF to extract its structure, searchable text, and citations.</text>
+  <rect x="128" y="360" width="475" height="43" rx="6" fill="#fff" stroke="#e1e5df"/><text x="143" y="386" fill="#818a82" font-family="Arial,sans-serif" font-size="11">Choose a PDF file…</text>
+  <rect x="620" y="360" width="475" height="43" rx="6" fill="#fff" stroke="#e1e5df"/><text x="635" y="386" fill="#818a82" font-family="Arial,sans-serif" font-size="11">Optional structured content file</text>
+  <rect x="1112" y="360" width="195" height="43" rx="6" fill="#426b50"/><text x="1209" y="386" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700">Upload and analyze</text>
+  <rect x="104" y="461" width="1232" height="374" rx="12" fill="#fff" stroke="#e2e7df"/>
+  <text x="720" y="570" text-anchor="middle" fill="#a7bc98" font-family="Georgia,serif" font-size="38">▤</text>
+  <text x="720" y="611" text-anchor="middle" fill="#1f2521" font-family="Arial,sans-serif" font-size="17" font-weight="700">Your library is ready for its first paper</text>
+  <text x="720" y="637" text-anchor="middle" fill="#717a73" font-family="Arial,sans-serif" font-size="12">Upload a paper above to start asking questions and exploring citations.</text>
+  <rect x="1183" y="70" width="256" height="270" rx="11" fill="#fff" stroke="#e5e8e2" filter="url(#menuShadow)"/>
+  <text x="1202" y="98" fill="#879087" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">YOUR ACCOUNT</text>
+  <text x="1202" y="125" fill="#1f2521" font-family="Arial,sans-serif" font-size="14" font-weight="700">Priya Sharma</text>
+  <text x="1202" y="146" fill="#818a82" font-family="Arial,sans-serif" font-size="11">priya@example.com</text>
+  <path d="M1201 164H1421M1201 230H1421" stroke="#edf0eb"/>
+  <text x="1240" y="190" text-anchor="middle" fill="#344137" font-family="Arial,sans-serif" font-size="16" font-weight="700">12</text>
+  <text x="1240" y="210" text-anchor="middle" fill="#879087" font-family="Arial,sans-serif" font-size="9">Papers</text>
+  <path d="M1277 174V220" stroke="#edf0eb"/>
+  <text x="1312" y="190" text-anchor="middle" fill="#344137" font-family="Arial,sans-serif" font-size="16" font-weight="700">9</text>
+  <text x="1312" y="210" text-anchor="middle" fill="#879087" font-family="Arial,sans-serif" font-size="9">Ready</text>
+  <path d="M1347 174V220" stroke="#edf0eb"/>
+  <text x="1383" y="190" text-anchor="middle" fill="#344137" font-family="Arial,sans-serif" font-size="16" font-weight="700">2</text>
+  <text x="1383" y="210" text-anchor="middle" fill="#879087" font-family="Arial,sans-serif" font-size="9">Processing</text>
+  <rect x="1201" y="249" width="220" height="35" rx="7" fill="#fff" stroke="#e5e8e2"/>
+  <text x="1311" y="271" text-anchor="middle" fill="#58625a" font-family="Arial,sans-serif" font-size="11" font-weight="700">Log out</text>
+  <text x="64" y="928" fill="#929a92" font-family="Arial,sans-serif" font-size="10">PaperMind · Account menu preview</text>
+</svg>

@@ -8,14 +8,16 @@ const API_BASE = '';
 function AppRoutes() {
   const [token, setToken] = useState(() => localStorage.getItem('papermind.token') || '');
   const [email, setEmail] = useState(() => localStorage.getItem('papermind.email') || '');
+  const [fullName, setFullName] = useState(() => localStorage.getItem('papermind.fullName') || '');
   const [toast, setToast] = useState(null);
   const [toastError, setToastError] = useState(false);
   const toastTimer = useRef(null);
 
   const clearSession = useCallback(() => {
-    setToken(''); setEmail('');
+    setToken(''); setEmail(''); setFullName('');
     localStorage.removeItem('papermind.token');
     localStorage.removeItem('papermind.email');
+    localStorage.removeItem('papermind.fullName');
     localStorage.removeItem('papermind.documentId');
   }, []);
 
@@ -46,9 +48,10 @@ function AppRoutes() {
   }, []);
 
   const saveSession = (result) => {
-    setToken(result.access_token); setEmail(result.user.email);
+    setToken(result.access_token); setEmail(result.user.email); setFullName(result.user.full_name || '');
     localStorage.setItem('papermind.token', result.access_token);
     localStorage.setItem('papermind.email', result.user.email);
+    if (result.user.full_name) localStorage.setItem('papermind.fullName', result.user.full_name);
   };
 
   const logout = async () => {
@@ -63,7 +66,7 @@ function AppRoutes() {
         ? <Navigate to="/" replace />
         : <AuthPage api={api} onSession={saveSession} showToast={showToast} />} />
       <Route path="/" element={token
-        ? <WorkspacePage token={token} email={email} api={api} onLogout={logout} showToast={showToast} />
+        ? <WorkspacePage token={token} email={email} fullName={fullName} api={api} onLogout={logout} showToast={showToast} />
         : <Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to={token ? '/' : '/login'} replace />} />
     </Routes>
